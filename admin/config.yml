@@ -1,0 +1,39 @@
+backend:
+  name: github
+  repo: katsushi2441/sveltia-cms-test
+  branch: main
+  base_url: https://proto.exbridge.jp/sveltia-cms/auth
+  auth_endpoint: sveltia-oauth.php
+
+media_folder: images/uploads
+public_folder: /sveltia-cms-test/images/uploads
+
+slug:
+  timezone: local                        # ファイル名の日付を、書いた人のパソコンの日付にする
+
+output:
+  omit_empty_optional_fields: true       # 空欄の項目を記事ファイルに書かない
+
+media_libraries:
+  default:
+    config:
+      slugify_filename: true             # 写真のファイル名の空白をハイフンにする
+      transformations:
+        raster_image:                    # スマホの大きな写真を縮めて WebP にする
+          format: webp
+          quality: 85
+          width: 1600
+          height: 1600
+
+collections:
+  - name: news
+    label: お知らせ
+    folder: _posts
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}{{second}}"
+    summary: "{{title}}"
+    sortable_fields: {fields: [date, title], default: {field: date, direction: Descending}}
+    fields:
+      - {label: タイトル, name: title, widget: string}
+      - {label: 公開日, name: date, widget: datetime, default: "{{now}}", input_timezone: Asia/Tokyo}
+      - {label: 写真, name: image, widget: image, required: false}
+      - {label: 本文, name: body, widget: markdown}

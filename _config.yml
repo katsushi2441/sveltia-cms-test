@@ -1,0 +1,18 @@
+title: Sveltia CMS ログイン確認用サイト
+description: Sveltia CMS 日本語導入キットの動作確認に使うサイト
+url: https://katsushi2441.github.io
+baseurl: /sveltia-cms-test
+lang: ja
+timezone: Asia/Tokyo
+future: true          # 公開日が先の記事も出す（false にすると、次にサイトが作り直されるまで出ない）
+permalink: /news/:year/:month/:day/:title/
+defaults:
+  - scope: {path: "_posts"}
+    values: {layout: post}
+  - scope: {path: "", type: works}     # 施工実績（examples/works）を足したときに使う
+    values: {layout: work}
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: true     # 管理画面で入れた改行を、そのまま改行として出す
+exclude: [README.md]

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="{{ site.lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }}｜{% endif %}{{ site.title | escape }}</title>
+<style>
+body{margin:0;font-family:sans-serif;line-height:1.8;color:#222;background:#fff}
+main,header,footer{max-width:760px;margin:0 auto;padding:16px;overflow-wrap:anywhere}
+img{max-width:100%;height:auto}
+.news{list-style:none;padding:0}.news li{border-bottom:1px solid #ddd;padding:12px 0}.news time{color:#666;margin-right:1em}
+</style>
+</head>
+<body>
+<header><a href="{{ '/' | relative_url }}">{{ site.title | escape }}</a></header>
+<main>{{ content }}</main>
+<footer>{{ site.title | escape }}</footer>
+</body>
+</html>

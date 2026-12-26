@@ -1,0 +1,9 @@
+---
+layout: default
+---
+<article>
+<h1>{{ page.title | escape }}</h1>
+<p><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y年%-m月%-d日" }}</time></p>
+{% if page.image and page.image != "" %}<p><img src="{{ page.image }}" alt=""></p>{% endif %}
+{{ content }}
+</article>
